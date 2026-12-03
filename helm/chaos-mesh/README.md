@@ -28,6 +28,7 @@ The following tables list the configurable parameters of the Chaos Mesh chart an
 | `imagePullSecrets` | Global Docker registry secret names as an array | [] (does not add image pull secrets to deployed pods) |
 | `extraObjects` | Extra Kubernetes objects to deploy with the helm chart | [] |
 | `controllerManager.securityContext` | Pod securityContext if needed | `{}` |
+| `controllerManager.containerSecurityContext` | securityContext of the chaos-mesh container if needed | `{}` |
 | `controllerManager.hostNetwork` | Running chaos-controller-manager on host network | `false` |
 | `controllerManager.allowHostNetworkTesting`   | Allow testing on `hostNetwork` pods | `false` |
 | `controllerManager.serviceAccount` | The serviceAccount for chaos-controller-manager | `chaos-controller-manager` |
