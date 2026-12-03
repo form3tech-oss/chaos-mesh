@@ -12,6 +12,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
 
 - Support configuration of logging through helm chart / environment (Form3 overlay)
 - Support partial packet drop (`partition.dropPercent`) and node scope (`scope: node`, `includeHost`) in NetworkChaos partition, with a new cluster-scoped `NodeNetworkChaos` (Form3 overlay)
+- Support a container securityContext for chaos-controller-manager through the helm value `controllerManager.containerSecurityContext`, and mount an emptyDir at `/tmp` so it can run with a read-only root filesystem (Form3 overlay)
 
 ### Changed
 

@@ -75,6 +75,9 @@ logging:
 controllerManager:
   # securityContext if needed
   securityContext: {}
+  # securityContext of the chaos-mesh container if needed. The chaos-mesh image has no
+  # non-root user, so `runAsNonRoot: true` needs a numeric `runAsUser` next to it.
+  containerSecurityContext: {}
   # running chaos-controller-manager on host network
   hostNetwork: false
   # Allow testing on `hostNetwork` pods. This is Dangerous. Please run only as temporary solution.

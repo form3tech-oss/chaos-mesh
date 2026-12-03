@@ -66,6 +66,10 @@ spec:
         imagePullPolicy: {{ .Values.controllerManager.imagePullPolicy | default "IfNotPresent" }}
         resources:
 {{ toYaml .Values.controllerManager.resources | indent 12 }}
+        {{- with .Values.controllerManager.containerSecurityContext }}
+        securityContext:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
         command:
           - /usr/local/bin/chaos-controller-manager
         env:
@@ -154,6 +158,9 @@ spec:
           - name: LEADER_ELECT_RETRY_PERIOD
             value: {{ .Values.controllerManager.leaderElection.retryPeriod | quote }}
         volumeMounts:
+          {{- /* the remote cluster controller downloads helm charts to the temp dir, keep it writable with a read-only root filesystem */}}
+          - name: tmp
+            mountPath: /tmp
           - name: webhook-certs
             mountPath: /etc/webhook/certs
             readOnly: true
@@ -202,6 +209,8 @@ spec:
           containerPort: 8000
       {{- end }}
       volumes:
+        - name: tmp
+          emptyDir: {}
         - name: webhook-certs
           secret:
             secretName: {{ template "chaos-mesh.webhook.certs" . }}

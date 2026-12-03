@@ -184,6 +184,9 @@
                 "chaosdSecurityMode": {
                     "type": "boolean"
                 },
+                "containerSecurityContext": {
+                    "type": "object"
+                },
                 "enableFilterNamespace": {
                     "type": "boolean"
                 },
